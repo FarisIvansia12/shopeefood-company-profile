@@ -43,7 +43,7 @@ Kredensial tersebut hanya untuk lokal/testing. Untuk database yang sudah ada, ja
 1. Hubungkan repository GitHub ini melalui menu **Import from Git** di Wasmer.
 2. Pilih preset Laravel dan aktifkan database terkelola MySQL; project ini mendukung variabel `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, dan `DB_PASSWORD` dari Wasmer.
 3. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `APP_URL` (URL Wasmer), `DB_CONNECTION=mysql`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD` pada environment/secrets aplikasi. Buat `APP_KEY` dengan `php artisan key:generate --show`. Jangan simpan nilai rahasia di repository.
-4. Biarkan command build Wasmer terdeteksi otomatis dari repository; jangan isi override install/build/start manual. File `Anybuild` di root project mengatur build frontend dan menjalankan migrasi serta seeder dengan `--force` setelah deployment.
+4. Biarkan command build Wasmer terdeteksi otomatis dari repository; jangan isi override install/build/start manual. File `Anybuild` di root project mengatur build frontend dan menjalankan `php artisan migrate --seed --force` setelah deployment.
 5. Jangan gunakan akun demo lokal di hosting publik. Seeder production membutuhkan `ADMIN_EMAIL` dan `ADMIN_PASSWORD` dari environment Wasmer.
 
 Wasmer menyediakan CI/CD untuk repository yang terhubung. Terapkan mount volume persisten untuk `storage/app/public` bila unggahan harus tetap ada setelah instance aplikasi dihentikan atau di-deploy ulang.
