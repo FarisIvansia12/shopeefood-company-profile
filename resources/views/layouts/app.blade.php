@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') | ShopeeFood Indonesia</title>
-    <meta name="description" content="@yield('description', 'Company profile ShopeeFood Indonesia: layanan, cara kerja, dan daftar merchant contoh.')">
+    <meta name="description" content="@yield('description', 'Company profile ShopeeFood Indonesia: layanan, cara kerja, dan daftar merchant.')">
     <link rel="icon" href="{{ asset('images/favicon.svg') }}" type="image/svg+xml">
     @vite(['resources/css/app.scss', 'resources/js/app.js'])
 </head>

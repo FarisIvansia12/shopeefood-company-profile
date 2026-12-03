@@ -7,7 +7,7 @@
                  height="600"
                  loading="lazy"
                  onerror="this.onerror=null;this.src='{{ asset('images/placeholder.svg') }}';">
-            <span class="badge-sample">Data contoh</span>
+            <span class="badge-sample">Data simulasi</span>
         </div>
         <div class="card-body d-flex flex-column p-4">
             <span class="tag tag-primary align-self-start mb-2">{{ $merchant->category }}</span>

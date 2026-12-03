@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Merchant;
+use App\Models\MerchantMenuItem;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -17,6 +18,8 @@ class MerchantPagesTest extends TestCase
         $this->get('/merchant')
             ->assertOk()
             ->assertSee('Mie Gacoan')
+            ->assertSee('Data simulasi')
+            ->assertDontSee('contoh')
             ->assertSee('Alamat berbeda menurut cabang')
             ->assertSee(route('merchants.show', 'mie-gacoan'), false);
     }
@@ -29,9 +32,30 @@ class MerchantPagesTest extends TestCase
             ->assertOk()
             ->assertSee('Tentang merchant')
             ->assertSee('Jaringan restoran dengan menu mi pedas dan dimsum.')
-            ->assertSee('Mie Pedas (menu contoh)')
+            ->assertSee('Mie Pedas')
+            ->assertSee('data simulasi')
+            ->assertDontSee('contoh')
             ->assertSee('Rp15.000')
             ->assertSee('bukan harga resmi');
+    }
+
+    public function test_seeded_menu_images_are_local_and_shown_on_merchant_details(): void
+    {
+        $this->seed();
+
+        $menuItems = MerchantMenuItem::all();
+        $this->assertCount(26, $menuItems);
+
+        foreach ($menuItems as $menuItem) {
+            $this->assertNotEmpty($menuItem->image);
+            $this->assertStringStartsWith('images/menu/', $menuItem->image);
+            $this->assertFileExists(public_path($menuItem->image));
+        }
+
+        $this->get(route('merchants.show', 'mie-gacoan'))
+            ->assertOk()
+            ->assertSee('class="menu-item-image"', false)
+            ->assertSee('src="'.asset('images/menu/mie-pedas.jpg').'"', false);
     }
 
     public function test_unknown_merchant_detail_returns_not_found(): void
@@ -64,7 +88,7 @@ class MerchantPagesTest extends TestCase
             'slug' => 'burger-sudut-kota',
             'category' => 'Cepat Saji',
             'description' => 'Burger dengan keju.',
-            'address' => 'Jl. Contoh Raya No. 9, Kota Contoh',
+            'address' => 'Jl. Kuliner Utama No. 9, Kota Simulasi',
             'opening_hours' => '10.00 - 23.00 WIB',
             'image' => 'images/merchants/burger.svg',
         ]);

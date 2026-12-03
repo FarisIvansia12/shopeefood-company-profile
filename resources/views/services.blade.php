@@ -127,7 +127,7 @@
             <div class="cta-band">
                 <div class="row align-items-center g-3">
                     <div class="col-lg-8">
-                        <h2 class="mb-2">Lihat merchant pada daftar contoh</h2>
+                        <h2 class="mb-2">Jelajahi daftar merchant</h2>
                         <p class="mb-0">Daftar merchant memperlihatkan bagaimana data penjual ditampilkan lengkap dengan kategori, alamat, dan jam buka.</p>
                     </div>
                     <div class="col-lg-4 text-lg-end">

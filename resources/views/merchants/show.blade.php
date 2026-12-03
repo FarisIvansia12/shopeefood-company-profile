@@ -15,7 +15,7 @@
             </nav>
             <span class="tag tag-primary mb-2">{{ $merchant->category }}</span>
             <h1 class="display-6 fw-bold mb-2">{{ $merchant->name }}</h1>
-            <p class="lead text-secondary mb-0 col-lg-8">Detail merchant dan contoh menu yang tersedia.</p>
+            <p class="lead text-secondary mb-0 col-lg-8">Informasi merchant dan daftar menu.</p>
         </div>
     </section>
 
@@ -53,14 +53,23 @@
 
                     <div>
                         <span class="eyebrow">Menu dan harga</span>
-                        <h2 class="section-title">Contoh menu</h2>
+                        <h2 class="section-title">Daftar menu</h2>
                         <div class="notice mb-3">
                             <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
-                            <div>Harga di halaman ini adalah data contoh untuk demonstrasi, bukan harga resmi. Harga dan ketersediaan dapat berbeda menurut merchant dan cabang.</div>
+                            <div>Harga di halaman ini merupakan data simulasi, bukan harga resmi. Harga dan ketersediaan dapat berbeda menurut merchant dan cabang.</div>
                         </div>
                         <div class="menu-list">
                             @forelse ($merchant->menuItems as $menuItem)
                                 <article class="menu-item">
+                                    <img
+                                        class="menu-item-image"
+                                        src="{{ $menuItem->image_url }}"
+                                        alt="{{ $menuItem->name }}"
+                                        width="900"
+                                        height="600"
+                                        loading="lazy"
+                                        onerror="this.onerror=null;this.src='{{ asset('images/placeholder.svg') }}';"
+                                    >
                                     <div>
                                         <h3>{{ $menuItem->name }}</h3>
                                         <p>{{ $menuItem->description }}</p>
