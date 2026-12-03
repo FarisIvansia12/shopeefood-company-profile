@@ -1,0 +1,102 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Merchant;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class MerchantPagesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_merchant_list_includes_mie_gacoan(): void
+    {
+        $this->seed();
+
+        $this->get('/merchant')
+            ->assertOk()
+            ->assertSee('Mie Gacoan')
+            ->assertSee('Alamat berbeda menurut cabang')
+            ->assertSee(route('merchants.show', 'mie-gacoan'), false);
+    }
+
+    public function test_merchant_detail_shows_its_description_and_seeded_menu_prices(): void
+    {
+        $this->seed();
+
+        $this->get(route('merchants.show', 'mie-gacoan'))
+            ->assertOk()
+            ->assertSee('Tentang merchant')
+            ->assertSee('Jaringan restoran dengan menu mi pedas dan dimsum.')
+            ->assertSee('Mie Pedas (menu contoh)')
+            ->assertSee('Rp15.000')
+            ->assertSee('bukan harga resmi');
+    }
+
+    public function test_unknown_merchant_detail_returns_not_found(): void
+    {
+        $this->get(route('merchants.show', 'merchant-tidak-ada'))
+            ->assertNotFound();
+    }
+
+    public function test_seeding_merchant_menus_is_idempotent(): void
+    {
+        $this->seed();
+        $this->seed();
+
+        $this->assertDatabaseCount('merchant_menu_items', 26);
+    }
+
+    public function test_search_filters_merchants_by_name_and_preserves_query(): void
+    {
+        Merchant::create([
+            'name' => 'Mie Gacoan',
+            'slug' => 'mie-gacoan',
+            'category' => 'Mie & Dimsum',
+            'description' => 'Restoran mi pedas dan dimsum.',
+            'address' => 'Alamat berbeda menurut cabang.',
+            'opening_hours' => 'Berbeda menurut cabang.',
+            'image' => 'images/merchants/mie-kuah.svg',
+        ]);
+        Merchant::create([
+            'name' => 'Burger Sudut Kota',
+            'slug' => 'burger-sudut-kota',
+            'category' => 'Cepat Saji',
+            'description' => 'Burger dengan keju.',
+            'address' => 'Jl. Contoh Raya No. 9, Kota Contoh',
+            'opening_hours' => '10.00 - 23.00 WIB',
+            'image' => 'images/merchants/burger.svg',
+        ]);
+
+        $this->get('/merchant?q=Gacoan')
+            ->assertOk()
+            ->assertSee('Mie Gacoan')
+            ->assertDontSee('Burger Sudut Kota')
+            ->assertSee('value="Gacoan"', false)
+            ->assertSee('1 merchant ditemukan');
+    }
+
+    public function test_search_matches_merchant_categories_and_descriptions(): void
+    {
+        $this->seed();
+
+        $this->get('/merchant?q=Western')
+            ->assertOk()
+            ->assertSee('Pizza Potong Hangat')
+            ->assertDontSee('alt="Mie Gacoan"', false);
+
+        $this->get('/merchant?q=daun basil')
+            ->assertOk()
+            ->assertSee('Pizza Potong Hangat')
+            ->assertDontSee('alt="Mie Gacoan"', false);
+    }
+
+    public function test_search_shows_a_helpful_empty_state_for_no_matches(): void
+    {
+        $this->get('/merchant?q=tidak-ada')
+            ->assertOk()
+            ->assertSee('Merchant tidak ditemukan')
+            ->assertSee('Coba kata kunci lain');
+    }
+}
