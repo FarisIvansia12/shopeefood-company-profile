@@ -45,7 +45,7 @@ Kredensial tersebut hanya untuk lokal/testing. Untuk database yang sudah ada, ja
 3. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `APP_URL` (URL Wasmer), `DB_CONNECTION=mysql`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD` pada environment/secrets aplikasi. Buat `APP_KEY` dengan `php artisan key:generate --show`. Pastikan `APP_KEY`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD` tersedia untuk **Build** dan **Runtime**, karena seeder admin berjalan pada `after_deploy`. Jangan simpan nilai rahasia di repository.
 4. Biarkan command build Wasmer terdeteksi otomatis dari repository; jangan isi override install/build/start manual. File `Anybuild` di root project mengatur build frontend dan menjalankan `php artisan migrate --seed --force` setelah deployment.
 5. Jangan gunakan akun demo lokal di hosting publik. Seeder production membutuhkan `ADMIN_EMAIL` dan `ADMIN_PASSWORD` dari environment Wasmer.
-6. Setelah mengubah environment variables, picu deployment baru dari branch GitHub yang terhubung agar migrasi dan seeder dijalankan kembali. Periksa deployment logs sampai command `after_deploy` selesai.
+6. Setelah menambah atau mengubah environment variables, simpan perubahan di Wasmer lalu push commit ke branch yang terhubung agar deployment baru menjalankan migrasi dan seeder. Periksa deployment logs sampai command `after_deploy` selesai.
 
 Wasmer menyediakan CI/CD untuk repository yang terhubung. Terapkan mount volume persisten untuk `storage/app/public` bila unggahan harus tetap ada setelah instance aplikasi dihentikan atau di-deploy ulang.
 
