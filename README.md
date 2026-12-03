@@ -31,20 +31,20 @@ Setiap menu terhubung ke merchant melalui `merchant_id`, dengan `name`, `descrip
 
 Backend memakai session Laravel dengan tabel `admin_users`; tidak menggunakan starter kit autentikasi. Admin dapat mengelola merchant/layanan, artikel/berita, dan profil perusahaan. Gambar disimpan pada disk publik Laravel, sedangkan laporan merchant dapat diunduh sebagai PDF menggunakan DomPDF.
 
-Saat menggunakan database baru, `php artisan migrate --seed` membuat akun demo berikut:
+Untuk database lokal/testing baru, `php artisan migrate --seed` membuat akun demo berikut:
 
 - Email: `admin@example.com`
 - Password: `password`
 
-Ganti kredensial demo sebelum deployment. Untuk database yang sudah ada, jalankan `php artisan migrate`, kemudian `php artisan db:seed --class=AdminUserSeeder` untuk membuat akun administrator.
-Untuk menentukan akun saat melakukan seed, isi `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di `.env` terlebih dahulu, lalu jalankan seeder tersebut.
+Kredensial tersebut hanya untuk lokal/testing. Untuk database yang sudah ada, jalankan `php artisan migrate`, kemudian `php artisan db:seed --class=AdminUserSeeder` untuk membuat akun administrator. Untuk menentukan akun saat melakukan seed, isi `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di `.env` terlebih dahulu.
 
 ### Deploy ke Wasmer
 
 1. Hubungkan repository GitHub ini melalui menu **Import from Git** di Wasmer.
 2. Pilih Laravel/PHP dan aktifkan database terkelola MySQL; project ini mendukung variabel `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, dan `DB_PASSWORD` dari Wasmer.
-3. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY` (Laravel application key), `APP_URL` (URL Wasmer), `DB_CONNECTION=mysql`, `ADMIN_EMAIL`, serta `ADMIN_PASSWORD` pada environment/secrets aplikasi. Jangan simpan nilai rahasia di repository.
-4. Jalankan migrasi database (`php artisan migrate --force`) dan seed administrator dengan kredensial environment (`php artisan db:seed --class=AdminUserSeeder --force`) melalui perintah deployment Wasmer. Jangan gunakan akun demo lokal di hosting publik.
+3. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `APP_URL` (URL Wasmer), `DB_CONNECTION=mysql`, `ADMIN_EMAIL`, dan `ADMIN_PASSWORD` pada environment/secrets aplikasi. Buat `APP_KEY` dengan `php artisan key:generate --show`. Jangan simpan nilai rahasia di repository.
+4. Gunakan preset PHP agar migrasi tidak berhenti pada konfirmasi production Laravel. Install command: `composer install --optimize-autoloader --ignore-platform-reqs --no-scripts --no-interaction && npm install`. Build command: `composer run-script post-update-cmd && npm run build`. Start command: `php artisan migrate --force && php artisan db:seed --force && phpix -S 0.0.0.0:8080 -t /app/public`.
+5. Jangan gunakan akun demo lokal di hosting publik. Seeder production membutuhkan `ADMIN_EMAIL` dan `ADMIN_PASSWORD` dari environment Wasmer.
 
 Wasmer menyediakan CI/CD untuk repository yang terhubung. Terapkan mount volume persisten untuk `storage/app/public` bila unggahan harus tetap ada setelah instance aplikasi dihentikan atau di-deploy ulang.
 
