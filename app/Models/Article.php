@@ -19,7 +19,9 @@ class Article extends Model
 
     protected function imageUrl(): Attribute
     {
-        return Attribute::get(fn () => Storage::disk('public')->url($this->image));
+        return Attribute::get(fn () => str_starts_with($this->image, 'images/')
+            ? asset($this->image)
+            : Storage::disk('public')->url($this->image));
     }
 
     protected function casts(): array

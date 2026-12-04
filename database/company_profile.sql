@@ -50,11 +50,28 @@ INSERT INTO merchant_menu_items VALUES(26,13,'Dimsum (menu contoh)','Contoh menu
 CREATE TABLE IF NOT EXISTS "admin_users" ("id" integer primary key autoincrement not null, "name" varchar not null, "email" varchar not null, "password" varchar not null, "created_at" datetime, "updated_at" datetime);
 CREATE TABLE IF NOT EXISTS "articles" ("id" integer primary key autoincrement not null, "title" varchar not null, "slug" varchar not null, "excerpt" varchar not null, "content" text not null, "image" varchar not null, "published_at" date, "created_at" datetime, "updated_at" datetime);
 CREATE TABLE IF NOT EXISTS "company_profiles" ("id" integer primary key autoincrement not null, "name" varchar not null, "tagline" varchar not null, "about" text not null, "email" varchar, "phone" varchar, "address" varchar, "logo" varchar, "created_at" datetime, "updated_at" datetime);
+INSERT INTO articles VALUES(1,'Isi Piring Lebih Beragam: Cara Sederhana Menyusun Menu','isi-piring-lebih-beragam','Kenali prinsip keberagaman, keseimbangan, kecukupan, dan moderasi saat menyusun pilihan makanan sehari-hari.','Menu sehari-hari tidak harus rumit untuk terasa lebih beragam. Organisasi Kesehatan Dunia (WHO) menjelaskan bahwa pola makan sehat bertumpu pada kecukupan, keseimbangan, moderasi, dan keberagaman. Penerapannya dapat disesuaikan dengan kebutuhan, kebiasaan, serta bahan pangan yang tersedia di sekitar.
+
+Saat memilih menu, cobalah memadukan sumber karbohidrat dengan lauk berprotein dan sayuran. Buah dapat menjadi pilihan pelengkap. Mengganti jenis bahan dari waktu ke waktu juga membantu menghadirkan variasi rasa dan tekstur di meja makan.
+
+Tidak ada satu susunan menu yang cocok untuk semua orang. Kebutuhan dapat berbeda karena usia, aktivitas, kondisi kesehatan, alergi, maupun kebiasaan setempat. Untuk kebutuhan medis atau pengaturan diet khusus, konsultasikan pilihan makanan dengan tenaga kesehatan.
+
+Artikel ini merupakan ringkasan edukatif, bukan saran medis. Sumber bacaan: WHO, Healthy diet — https://www.who.int/news-room/fact-sheets/detail/healthy-diet','images/menu/nasi-ayam-goreng.jpg','2026-12-04','2026-12-04 15:29:06','2026-12-04 15:29:06');
+INSERT INTO articles VALUES(2,'Lima Kebiasaan Dasar Menjaga Keamanan Makanan','lima-kebiasaan-aman-menjaga-makanan','Langkah sederhana seperti menjaga kebersihan dan memisahkan bahan mentah membantu membangun kebiasaan penanganan makanan yang lebih aman.','Keamanan makanan dimulai dari cara bahan dan makanan ditangani. WHO merangkum lima pesan dasar untuk menjaga makanan tetap aman: jaga kebersihan, pisahkan bahan mentah dan makanan matang, masak hingga benar-benar matang, simpan pada suhu yang aman, serta gunakan air dan bahan baku yang aman.
+
+Kebiasaan tersebut bisa diterapkan di rumah maupun saat menyiapkan pesanan. Cuci tangan dan peralatan yang digunakan, hindari meletakkan makanan matang bersama bahan mentah, dan ikuti petunjuk penyimpanan pada kemasan. Untuk makanan pesan antar, periksa kemasan saat diterima dan simpan atau konsumsi sesuai jenis makanannya.
+
+Jika kondisi makanan atau kemasannya tampak tidak wajar, jangan mengambil risiko untuk mengonsumsinya. Informasi ini bersifat umum; ikuti petunjuk keamanan pangan dari sumber resmi setempat bila tersedia.
+
+Sumber bacaan: WHO, Five keys to safer food manual — https://www.who.int/publications/i/item/9789241594639','images/menu/bakso-kuah.jpg','2026-12-04','2026-12-04 15:29:06','2026-12-04 15:29:06');
+INSERT INTO company_profiles VALUES(1,'ShopeeFood','Layanan pesan-antar makanan melalui aplikasi Shopee.','ShopeeFood adalah fitur pesan-antar makanan dalam aplikasi Shopee. Pelanggan dapat memilih makanan dari merchant yang tersedia dan meminta pesanan diantarkan. Profil ringkas ini dibuat untuk keperluan akademik, bukan profil resmi perusahaan; ketersediaan merchant dan layanan dapat berbeda menurut lokasi dan waktu. Sumber informasi: https://www.shopeefood.co.id/',NULL,NULL,NULL,NULL,'2026-12-04 15:29:06','2026-12-04 15:29:06');
 DELETE FROM sqlite_sequence;
 INSERT INTO sqlite_sequence VALUES('migrations',5);
 INSERT INTO sqlite_sequence VALUES('merchants',13);
 INSERT INTO sqlite_sequence VALUES('merchant_menu_items',26);
 INSERT INTO sqlite_sequence VALUES('admin_users',1);
+INSERT INTO sqlite_sequence VALUES('articles',2);
+INSERT INTO sqlite_sequence VALUES('company_profiles',1);
 CREATE UNIQUE INDEX "merchants_slug_unique" on "merchants" ("slug");
 CREATE UNIQUE INDEX "merchant_menu_items_merchant_id_name_unique" on "merchant_menu_items" ("merchant_id", "name");
 CREATE UNIQUE INDEX "admin_users_email_unique" on "admin_users" ("email");
