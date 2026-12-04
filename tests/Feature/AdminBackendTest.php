@@ -32,6 +32,10 @@ class AdminBackendTest extends TestCase
 
     public function test_admin_login_uses_session_and_protects_dashboard_until_logout(): void
     {
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee(route('admin.login'));
+
         $this->get(route('admin.dashboard'))
             ->assertRedirect(route('admin.login'));
 
@@ -43,7 +47,8 @@ class AdminBackendTest extends TestCase
 
         $this->get(route('admin.dashboard'))
             ->assertOk()
-            ->assertSee('Dashboard');
+            ->assertSee('Dashboard')
+            ->assertSee(route('admin.reports.merchants'));
 
         $this->post(route('admin.logout'))
             ->assertRedirect(route('admin.login'))

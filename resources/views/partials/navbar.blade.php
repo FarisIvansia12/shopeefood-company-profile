@@ -26,6 +26,9 @@
                         <a @class(['nav-link', 'active' => request()->routeIs('news.*')]) href="{{ route('news.index') }}" @if (request()->routeIs('news.*')) aria-current="page" @endif>Berita</a>
                     </li>
                 </ul>
+                <a class="btn btn-outline-primary ms-lg-3 mt-3 mt-lg-0" href="{{ route('admin.login') }}">
+                    <i class="bi bi-person-lock me-1" aria-hidden="true"></i>Login Admin
+                </a>
             </div>
         </div>
     </nav>
