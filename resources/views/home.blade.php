@@ -10,12 +10,6 @@
                     <span class="eyebrow hero-eyebrow"><i class="bi bi-stars me-2"></i>Studi kasus layanan pesan-antar</span>
                     <h1 class="hero-title">Kenali ShopeeFood, <span>dari dekat.</span></h1>
                     <p class="hero-text mb-4">Jelajahi cara kerja layanan, kenali peran pelanggan dan mitra, lalu temukan inspirasi dari berbagai merchant.</p>
-                    <div class="d-flex flex-wrap gap-3 mb-4">
-                        <a href="{{ route('merchants.index') }}" class="btn btn-primary">
-                            <i class="bi bi-shop me-2"></i>Jelajahi merchant
-                        </a>
-                        <a href="{{ route('about') }}" class="btn btn-outline-primary">Kenali layanannya <i class="bi bi-arrow-up-right ms-1"></i></a>
-                    </div>
                     <span class="hero-note"><i class="bi bi-info-circle-fill"></i> Profil independen untuk keperluan akademik, bukan situs resmi ShopeeFood.</span>
                 </div>
                 <div class="col-lg-6">
@@ -111,87 +105,4 @@
         </div>
     </section>
 
-    <section class="section section-alt">
-        <div class="container">
-            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-5">
-                <div>
-                    <span class="eyebrow">Katalog kuliner</span>
-                    <h2 class="section-title mb-0">Merchant pilihan</h2>
-                </div>
-                <a href="{{ route('merchants.index') }}" class="btn btn-outline-primary">
-                    Lihat semua merchant <i class="bi bi-arrow-right ms-1"></i>
-                </a>
-            </div>
-            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-                @forelse ($featuredMerchants as $merchant)
-                    <div class="col">
-                        @include('partials.merchant-card', ['merchant' => $merchant])
-                    </div>
-                @empty
-                    <div class="col-12">
-                        @include('partials.empty-state')
-                    </div>
-                @endforelse
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <div class="mb-5">
-                <span class="eyebrow">Informasi layanan</span>
-                <h2 class="section-title">Yang dapat dilakukan lewat ShopeeFood</h2>
-                <p class="section-lead mb-0">Ringkasan berikut mengacu pada situs resmi ShopeeFood.</p>
-            </div>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
-                    <div class="feature-card">
-                        <span class="icon-box"><i class="bi bi-truck"></i></span>
-                        <h3>Pengantaran langsung</h3>
-                        <p>Pesanan makanan diantarkan langsung ke alamat pengguna.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="feature-card">
-                        <span class="icon-box"><i class="bi bi-percent"></i></span>
-                        <h3>Promo dari merchant</h3>
-                        <p>Berbagai merchant menawarkan promosi dan diskon yang dapat dilihat saat memesan.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="feature-card">
-                        <span class="icon-box"><i class="bi bi-list-check"></i></span>
-                        <h3>Pemesanan enam langkah</h3>
-                        <p>Dari memilih ShopeeFood di aplikasi sampai menekan tombol pesan.</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="feature-card">
-                        <span class="icon-box"><i class="bi bi-person-plus-fill"></i></span>
-                        <h3>Pendaftaran merchant</h3>
-                        <p>Tersedia halaman untuk bergabung sebagai merchant ShopeeFood.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="text-center mt-5">
-                <a href="{{ route('services') }}" class="btn btn-primary">Lihat semua layanan</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="pb-5">
-        <div class="container">
-            <div class="cta-band">
-                <div class="row align-items-center g-3">
-                    <div class="col-lg-8">
-                        <h2 class="mb-2">Pelajari cara kerja layanan secara lengkap</h2>
-                        <p class="mb-0">Halaman Tentang ShopeeFood menjelaskan alur pesanan dan hubungan antara pelanggan, merchant, dan mitra pengemudi.</p>
-                    </div>
-                    <div class="col-lg-4 text-lg-end">
-                        <a href="{{ route('about') }}" class="btn btn-primary">Baca selengkapnya</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 @endsection

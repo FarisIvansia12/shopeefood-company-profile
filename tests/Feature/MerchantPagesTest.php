@@ -11,6 +11,23 @@ class MerchantPagesTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_homepage_keeps_navigation_and_footer_without_page_navigation_buttons_or_removed_sections(): void
+    {
+        $this->seed();
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('Tiga peran utama')
+            ->assertSee(route('merchants.index'), false)
+            ->assertSee('site-footer', false)
+            ->assertDontSee('Jelajahi merchant')
+            ->assertDontSee('Kenali layanannya')
+            ->assertDontSee('Merchant pilihan')
+            ->assertDontSee('Yang dapat dilakukan lewat ShopeeFood')
+            ->assertDontSee('Lihat semua layanan')
+            ->assertDontSee('Baca selengkapnya');
+    }
+
     public function test_merchant_list_includes_mie_gacoan(): void
     {
         $this->seed();
